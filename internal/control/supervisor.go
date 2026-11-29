@@ -9,7 +9,6 @@ import (
 
 	"github.com/tedtasman/ripcurrent/internal/config"
 	"github.com/tedtasman/ripcurrent/internal/contract"
-	"github.com/tedtasman/ripcurrent/internal/pipeline"
 	"github.com/tedtasman/ripcurrent/internal/worker"
 )
 
@@ -44,11 +43,7 @@ func Run(ctx context.Context, streams []config.Stream) error {
 func BuildWorkers(streams []config.Stream) ([]contract.Worker, error) {
 	workers := make([]contract.Worker, 0, len(streams))
 	for _, stream := range streams {
-		pl, err := pipeline.New(stream)
-		if err != nil {
-			return nil, fmt.Errorf("build pipeline %s: %w", stream.Name, err)
-		}
-		w, err := worker.New(stream.WorkerSpec, pl, stream.Name)
+		w, err := worker.New(stream)
 		if err != nil {
 			return nil, fmt.Errorf("build worker %s: %w", stream.Name, err)
 		}

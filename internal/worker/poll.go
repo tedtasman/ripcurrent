@@ -31,13 +31,13 @@ type PollConfig struct {
 // implements contract.Worker
 type PollWorker struct {
 	done   chan struct{}
-	runner contract.Runner
+	runner Runner
 	cfg    PollConfig
 	Name   string
 }
 
 // construct new polling worker from stream with done channel
-func NewPollWorker(raw json.RawMessage, runner contract.Runner, name string) (contract.Worker, error) {
+func NewPollWorker(raw json.RawMessage, runner Runner, name string) (contract.Worker, error) {
 
 	var cfg PollConfig
 	if err := json.Unmarshal(raw, &cfg); err != nil {

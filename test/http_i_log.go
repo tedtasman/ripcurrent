@@ -36,14 +36,14 @@ func main() {
 		Config: pollCfg,
 	}
 
-	restCfg, _ := json.Marshal(&source.RestConfig{
+	httpCfg, _ := json.Marshal(&source.HttpConfig{
 		URL:     testServer.URL,
 		Method:  "GET",
 		Headers: map[string]string{},
 	})
 	src := config.SourceSpec{
-		Kind:   "rest",
-		Config: restCfg,
+		Kind:   "http",
+		Config: httpCfg,
 	}
 
 	iCfg, _ := json.Marshal(&transform.IdentityConfig{})

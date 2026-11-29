@@ -9,24 +9,24 @@ import (
 	"github.com/tedtasman/ripcurrent/internal/contract"
 )
 
-type RestConfig struct {
+type HttpConfig struct {
 	URL     string            `json:"url"`
 	Method  string            `json:"method"`
 	Headers map[string]string `json:"headers"`
 }
 
 // implements contract.Source
-type RestSource struct{ cfg RestConfig }
+type HttpSource struct{ cfg HttpConfig }
 
-func NewRestSource(raw json.RawMessage) (contract.Source, error) {
-	var cfg RestConfig
+func NewHttpSource(raw json.RawMessage) (contract.Source, error) {
+	var cfg HttpConfig
 	if err := json.Unmarshal(raw, &cfg); err != nil {
 		return nil, err
 	}
-	return &RestSource{cfg: cfg}, nil
+	return &HttpSource{cfg: cfg}, nil
 }
 
-func (r *RestSource) Read() ([]byte, error) {
+func (r *HttpSource) Read() ([]byte, error) {
 	var resp *http.Response
 	var err error
 
@@ -34,17 +34,17 @@ func (r *RestSource) Read() ([]byte, error) {
 	case "GET":
 		resp, err = http.Get(r.cfg.URL)
 	default:
-		err = fmt.Errorf("rest source config: invalid method \"%s\"", r.cfg.Method)
+		err = fmt.Errorf("http source config: invalid method \"%s\"", r.cfg.Method)
 	}
 
 	if err != nil {
-		return nil, fmt.Errorf("rest source config: %w", err)
+		return nil, fmt.Errorf("http source config: %w", err)
 	}
 
 	defer resp.Body.Close()
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return nil, fmt.Errorf("rest source config: %w", err)
+		return nil, fmt.Errorf("http source config: %w", err)
 	}
 
 	return body, nil

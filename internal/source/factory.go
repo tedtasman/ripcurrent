@@ -12,7 +12,7 @@ type constructor func(raw json.RawMessage) (contract.Source, error)
 
 // single registration point for new source types
 var constructors = map[string]constructor{
-	"rest": NewRestSource,
+	"http": NewHttpSource,
 }
 
 // Generic source constructor
