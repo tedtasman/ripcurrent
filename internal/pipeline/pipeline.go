@@ -1,11 +1,11 @@
 package pipeline
 
 import (
-	"github.com/tedtasman/hyperstream/internal/config"
-	"github.com/tedtasman/hyperstream/internal/contract"
-	"github.com/tedtasman/hyperstream/internal/sink"
-	"github.com/tedtasman/hyperstream/internal/source"
-	"github.com/tedtasman/hyperstream/internal/transform"
+	"github.com/tedtasman/ripcurrent/internal/config"
+	"github.com/tedtasman/ripcurrent/internal/contract"
+	"github.com/tedtasman/ripcurrent/internal/sink"
+	"github.com/tedtasman/ripcurrent/internal/source"
+	"github.com/tedtasman/ripcurrent/internal/transform"
 )
 
 // implements contract.Runner

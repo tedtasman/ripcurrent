@@ -7,10 +7,10 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/tedtasman/hyperstream/internal/config"
-	"github.com/tedtasman/hyperstream/internal/contract"
-	"github.com/tedtasman/hyperstream/internal/pipeline"
-	"github.com/tedtasman/hyperstream/internal/worker"
+	"github.com/tedtasman/ripcurrent/internal/config"
+	"github.com/tedtasman/ripcurrent/internal/contract"
+	"github.com/tedtasman/ripcurrent/internal/pipeline"
+	"github.com/tedtasman/ripcurrent/internal/worker"
 )
 
 type entry struct {

@@ -7,7 +7,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/tedtasman/hyperstream/internal/contract"
+	"github.com/tedtasman/ripcurrent/internal/contract"
 )
 
 // select between timer with duration d or context cancelled

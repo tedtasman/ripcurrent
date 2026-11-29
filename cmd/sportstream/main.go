@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/tedtasman/hyperstream/internal/control"
+	"github.com/tedtasman/ripcurrent/internal/control"
 )
 
 func main() {

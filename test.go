@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/tedtasman/hyperstream/internal/sink"
-	"github.com/tedtasman/hyperstream/internal/transform"
+	"github.com/tedtasman/ripcurrent/internal/sink"
+	"github.com/tedtasman/ripcurrent/internal/transform"
 )
 
 func main() {

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/tedtasman/hyperstream/internal/contract"
+	"github.com/tedtasman/ripcurrent/internal/contract"
 )
 
 type LogConfig struct{}

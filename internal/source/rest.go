@@ -7,7 +7,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/tedtasman/hyperstream/internal/contract"
+	"github.com/tedtasman/ripcurrent/internal/contract"
 )
 
 type RestConfig struct {

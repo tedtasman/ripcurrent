@@ -3,7 +3,7 @@ package transform
 import (
 	"encoding/json"
 
-	"github.com/tedtasman/hyperstream/internal/contract"
+	"github.com/tedtasman/ripcurrent/internal/contract"
 )
 
 type IdentityConfig struct{}
