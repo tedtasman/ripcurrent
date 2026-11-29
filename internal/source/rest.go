@@ -1,7 +1,6 @@
 package source
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -27,7 +26,7 @@ func NewRestSource(raw json.RawMessage) (contract.Source, error) {
 	return &RestSource{cfg: cfg}, nil
 }
 
-func (r *RestSource) Read(ctx context.Context) ([]byte, error) {
+func (r *RestSource) Read() ([]byte, error) {
 	var resp *http.Response
 	var err error
 

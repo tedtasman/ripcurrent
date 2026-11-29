@@ -22,7 +22,7 @@ func Run(ctx context.Context, streams []config.Stream) error {
 	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	workers, err := buildWorkers(streams)
+	workers, err := BuildWorkers(streams)
 	if err != nil {
 		return err
 	}
@@ -41,7 +41,7 @@ func Run(ctx context.Context, streams []config.Stream) error {
 	return nil
 }
 
-func buildWorkers(streams []config.Stream) ([]contract.Worker, error) {
+func BuildWorkers(streams []config.Stream) ([]contract.Worker, error) {
 	workers := make([]contract.Worker, 0, len(streams))
 	for _, stream := range streams {
 		pl, err := pipeline.New(stream)

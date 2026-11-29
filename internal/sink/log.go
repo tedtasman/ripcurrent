@@ -21,6 +21,6 @@ func NewLogSink(raw json.RawMessage) (contract.Sink, error) {
 }
 
 func (s *LogSink) Write(payload []byte) error {
-	fmt.Printf("[LogSink]: %s\n", payload)
+	fmt.Printf("[LogSink]:\t%s\n", payload)
 	return nil
 }

@@ -1,8 +1,10 @@
 package config
 
-import "encoding/json"
+import (
+	"encoding/json"
+)
 
 type SinkSpec struct {
-	Kind string
-	cfg  json.RawMessage
+	Kind   string
+	Config json.RawMessage
 }
