@@ -3,12 +3,18 @@ package source
 import (
 	"encoding/json"
 	"fmt"
-
-	"github.com/tedtasman/ripcurrent/internal/config"
-	"github.com/tedtasman/ripcurrent/internal/contract"
 )
 
-type constructor func(raw json.RawMessage) (contract.Source, error)
+type Source interface {
+	Read() ([]byte, error)
+}
+
+type Spec struct {
+	Kind   string          `json:"kind"`
+	Config json.RawMessage `json:"config"`
+}
+
+type constructor func(raw json.RawMessage) (Source, error)
 
 // single registration point for new source types
 var constructors = map[string]constructor{
@@ -16,7 +22,7 @@ var constructors = map[string]constructor{
 }
 
 // Generic source constructor
-func New(spec config.SourceSpec) (contract.Source, error) {
+func New(spec Spec) (Source, error) {
 	constructor, ok := constructors[spec.Kind]
 	if !ok {
 		return nil, fmt.Errorf("unknown source kind %q", spec.Kind)

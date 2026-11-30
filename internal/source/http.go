@@ -5,8 +5,6 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-
-	"github.com/tedtasman/ripcurrent/internal/contract"
 )
 
 type HttpConfig struct {
@@ -18,7 +16,7 @@ type HttpConfig struct {
 // implements contract.Source
 type HttpSource struct{ cfg HttpConfig }
 
-func NewHttpSource(raw json.RawMessage) (contract.Source, error) {
+func NewHttpSource(raw json.RawMessage) (Source, error) {
 	var cfg HttpConfig
 	if err := json.Unmarshal(raw, &cfg); err != nil {
 		return nil, err

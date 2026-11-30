@@ -2,8 +2,6 @@ package transform
 
 import (
 	"encoding/json"
-
-	"github.com/tedtasman/ripcurrent/internal/contract"
 )
 
 type IdentityConfig struct{}
@@ -11,7 +9,7 @@ type IdentityConfig struct{}
 // implements contract.Transform
 type IdentityTransform struct{ cfg IdentityConfig }
 
-func NewIdentityTransform(raw json.RawMessage) (contract.Transform, error) {
+func NewIdentityTransform(raw json.RawMessage) (Transform, error) {
 	var cfg IdentityConfig
 	if err := json.Unmarshal(raw, &cfg); err != nil {
 		return nil, err

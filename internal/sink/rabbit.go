@@ -3,8 +3,8 @@ package sink
 type RabbitConfig struct{}
 
 // implements contract.Sink
-type RabbitSink struct{ cfg RabbitConfig }
+type Rabbit struct{ cfg RabbitConfig }
 
-func (s *RabbitSink) Write(payload []byte) error {
+func (s *Rabbit) Write(payload []byte) error {
 	return nil
 }

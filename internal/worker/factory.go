@@ -1,17 +1,23 @@
 package worker
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
-
-	"github.com/tedtasman/ripcurrent/internal/config"
-	"github.com/tedtasman/ripcurrent/internal/contract"
-	"github.com/tedtasman/ripcurrent/internal/sink"
-	"github.com/tedtasman/ripcurrent/internal/source"
-	"github.com/tedtasman/ripcurrent/internal/transform"
 )
 
-type constructor func(raw json.RawMessage, runner Runner, name string) (contract.Worker, error)
+type Worker interface {
+	Start(ctx context.Context)
+	Done() <-chan struct{}
+}
+
+type Spec struct {
+	Kind       string          `json:"kind"`
+	Config     json.RawMessage `json:"config"`
+	RunnerSpec RunnerSpec      `json:"runnerSpec"`
+}
+
+type constructor func(raw json.RawMessage, runner Runner, name string) (Worker, error)
 
 // single registration point for new source types
 var constructors = map[string]constructor{
@@ -19,26 +25,27 @@ var constructors = map[string]constructor{
 }
 
 // Generic worker constructor
-func New(stream config.Stream) (contract.Worker, error) {
+func New(spec Spec, name string) (Worker, error) {
 
-	constructor, ok := constructors[stream.WorkerSpec.Kind]
+	constructor, ok := constructors[spec.Kind]
 	if !ok {
-		return nil, fmt.Errorf("unknown worker kind %s", stream.WorkerSpec.Kind)
+		return nil, fmt.Errorf("unknown worker kind %s", spec.Kind)
 	}
 
-	newSource, err := source.New(stream.SourceSpec)
+	runner, err := NewRunner(spec.RunnerSpec)
 	if err != nil {
 		return nil, err
 	}
-	newTransform, err := transform.New(stream.TransformSpec)
-	if err != nil {
-		return nil, err
-	}
-	newSink, err := sink.New(stream.SinkSpec)
-	if err != nil {
-		return nil, err
-	}
-	runner := NewRunner(newSource, newTransform, newSink)
 
-	return constructor(stream.WorkerSpec.Config, runner, stream.Name)
+	return constructor(spec.Config, *runner, name)
+}
+
+func LoadSpec(raw json.RawMessage) (*Spec, error) {
+	var spec Spec
+	err := json.Unmarshal(raw, &spec)
+	if err != nil {
+		return nil, err
+	}
+
+	return &spec, nil
 }

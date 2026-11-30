@@ -1,0 +1,39 @@
+workers:
+  - one:
+      kind: poll
+      config:
+        intervalSeconds: 1
+        backoffMaxSeconds: 10
+        backoffMaxFailures: 5
+      source:
+        kind: http
+        config:
+          URL: http://example.com/api/
+          method: GET
+          headers: 
+      transform:
+        kind: identity
+        config:
+      sink:
+        kind: logger
+        config: 
+  - two:
+      kind: poll
+      config:
+        intervalSeconds: 1
+        backoffMaxSeconds: 10
+        backoffMaxFailures: 5
+      source:
+        kind: http
+        config:
+          URL: http://example2.com/api/
+          method: GET
+          headers: 
+      transform:
+        kind: identity
+        config:
+      sink:
+        kind: logger
+        config: 
+      
+

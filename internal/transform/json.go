@@ -1,14 +1,8 @@
 package transform
 
-import (
-	"github.com/tedtasman/ripcurrent/internal/config"
-	"github.com/tedtasman/ripcurrent/internal/contract"
-)
+type JsonTransform struct{ cfg Spec }
 
-// implements contract.Transform
-type JsonTransform struct{ cfg config.TransformSpec }
-
-func NewJsonTransform(spec config.TransformSpec) (contract.Transform, error) {
+func NewJsonTransform(spec Spec) (Transform, error) {
 	return &JsonTransform{cfg: spec}, nil
 }
 

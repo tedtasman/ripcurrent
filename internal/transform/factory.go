@@ -3,12 +3,18 @@ package transform
 import (
 	"encoding/json"
 	"fmt"
-
-	"github.com/tedtasman/ripcurrent/internal/config"
-	"github.com/tedtasman/ripcurrent/internal/contract"
 )
 
-type constructor func(raw json.RawMessage) (contract.Transform, error)
+type Transform interface {
+	Apply(input []byte) ([]byte, error)
+}
+
+type Spec struct {
+	Kind   string
+	Config json.RawMessage
+}
+
+type constructor func(raw json.RawMessage) (Transform, error)
 
 // single registration point for new source types
 var constructors = map[string]constructor{
@@ -16,7 +22,7 @@ var constructors = map[string]constructor{
 }
 
 // Generic source constructor
-func New(spec config.TransformSpec) (contract.Transform, error) {
+func New(spec Spec) (Transform, error) {
 	constructor, ok := constructors[spec.Kind]
 	if !ok {
 		return nil, fmt.Errorf("unknown source kind %q", spec.Kind)

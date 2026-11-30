@@ -8,7 +8,6 @@ import (
 	"net/http/httptest"
 	"uuid"
 
-	"github.com/tedtasman/ripcurrent/internal/config"
 	"github.com/tedtasman/ripcurrent/internal/control"
 	"github.com/tedtasman/ripcurrent/internal/sink"
 	"github.com/tedtasman/ripcurrent/internal/source"
@@ -26,47 +25,45 @@ func main() {
 
 	fmt.Printf("Test server running at %s\n", testServer.URL)
 
-	pollCfg, _ := json.Marshal(&worker.PollConfig{
-		IntervalSeconds:    2,
-		BackoffMaxSeconds:  10,
-		BackoffMaxFailures: 3,
-	})
-	poll := config.WorkerSpec{
-		Kind:   "poll",
-		Config: pollCfg,
-	}
-
 	httpCfg, _ := json.Marshal(&source.HttpConfig{
 		URL:     testServer.URL,
 		Method:  "GET",
 		Headers: map[string]string{},
 	})
-	src := config.SourceSpec{
+	src := source.Spec{
 		Kind:   "http",
 		Config: httpCfg,
 	}
 
 	iCfg, _ := json.Marshal(&transform.IdentityConfig{})
-	tfm := config.TransformSpec{
+	tfm := transform.Spec{
 		Kind:   "identity",
 		Config: iCfg,
 	}
 
-	logCfg, _ := json.Marshal(&sink.LogConfig{})
-	sink := config.SinkSpec{
+	logCfg, _ := json.Marshal(&sink.LoggerConfig{})
+	snk := sink.Spec{
 		Kind:   "log",
 		Config: logCfg,
 	}
 
-	cfg := config.Stream{
-		Name:          "test",
-		WorkerSpec:    poll,
-		SourceSpec:    src,
-		TransformSpec: tfm,
-		SinkSpec:      sink,
+	pollCfg, _ := json.Marshal(&worker.PollConfig{
+		IntervalSeconds:    2,
+		BackoffMaxSeconds:  10,
+		BackoffMaxFailures: 3,
+	})
+
+	poll := worker.Spec{
+		Kind:   "poll",
+		Config: pollCfg,
+		RunnerSpec: worker.RunnerSpec{
+			Source:    src,
+			Transform: tfm,
+			Sink:      snk,
+		},
 	}
 
-	streams := []config.Stream{cfg}
-	control.BuildWorkers(streams)
-	control.Run(context.Background(), streams)
+	workers := map[string]worker.Spec{"test": poll}
+	control.BuildWorkers(workers)
+	control.Run(context.Background(), workers)
 }

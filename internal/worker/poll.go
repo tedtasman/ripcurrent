@@ -6,8 +6,6 @@ import (
 	"fmt"
 	"os"
 	"time"
-
-	"github.com/tedtasman/ripcurrent/internal/contract"
 )
 
 // select between timer with duration d or context cancelled
@@ -37,7 +35,7 @@ type PollWorker struct {
 }
 
 // construct new polling worker from stream with done channel
-func NewPollWorker(raw json.RawMessage, runner Runner, name string) (contract.Worker, error) {
+func NewPollWorker(raw json.RawMessage, runner Runner, name string) (Worker, error) {
 
 	var cfg PollConfig
 	if err := json.Unmarshal(raw, &cfg); err != nil {
